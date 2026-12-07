@@ -4,6 +4,14 @@ WorkLens 從 GitHub 與 GitLab 蒐集可追溯的證據，並將驗證過的報�
 
 [![.NET SDK](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fabnertu%2Fworklens%2Fmain%2Fglobal.json&query=%24.sdk.version&label=.NET%20SDK&logo=dotnet&color=512BD4&logoColor=white)](https://dot.net)
 
+## 功能
+
+- `collect` 從 GitHub 與 GitLab 讀取 commit、變更請求與 issue 活動，並寫入 `evidence.json`。
+- 呼叫端撰寫 `report.json`。WorkLens 不呼叫 LLM。
+- `report validate` 依 schema 及報告參照的證據檢查報告。
+- `present` 排版報告，`render` 以 Open XML 寫出 PPTX。不需要 PowerPoint。
+- PPTX 可繼續編輯，母片帶有頁尾文字與 Logo。
+
 ## 安裝
 
 安裝 `global.json` 指定的 .NET 10 SDK。
@@ -70,7 +78,7 @@ Connectors 蒐集來源證據，Renderer 以 Open XML 寫出 PPTX。
 
 [Archify 整合指南與重建指令](docs/integrations/archify.md#準備與渲染)
 
-## 狀態與文件
+## 狀態
 
 核心流程、來源蒐集與 Archify 圖片附件已可使用。
 GitHub 與 self-managed GitLab 蒐集均已通過真實驗收。
@@ -83,8 +91,16 @@ dotnet build WorkLens.slnx -c Release -warnaserror
 dotnet test --solution WorkLens.slnx -c Release
 ```
 
-- [架構與相依規則](docs/architecture/overview.md)
-- [資料模型與模組契約](docs/design/domain-model.md)
-- [安全與隱私](docs/security/security-privacy.md)
-- [後續里程碑](docs/plans/implementation-backlog.md)
-- [架構決策](docs/adr/)
+## 文件
+
+| 文件 | 內容 |
+| --- | --- |
+| [CLI 使用規格](docs/design/cli-ux.md) | 命令、選項、錯誤碼與結束碼 |
+| [架構](docs/architecture/overview.md) | 專案邊界與相依規則 |
+| [資料模型](docs/design/domain-model.md) | IR 模型與模組契約 |
+| [月報模板](docs/design/report-template.md) | 月報的版面與樣式 |
+| [Archify 整合](docs/integrations/archify.md) | 圖表產生與報告圖片附件 |
+| [CodeGraph 指南](docs/integrations/codegraph.md) | 代理設定與每份 clone 的 CodeGraph 初始化 |
+| [安全與隱私](docs/security/security-privacy.md) | Token 處理、日誌與蒐集內容 |
+| [後續里程碑](docs/plans/implementation-backlog.md) | 各里程碑的範圍 |
+| [架構決策](docs/adr/) | 架構決策紀錄 |
